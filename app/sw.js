@@ -1,6 +1,6 @@
 // ميزان — بيخلّي التطبيق يفتح من غير نت. البيانات نفسها مش هنا (في التخزين المحلي، ومشفّرة وهي ماشية).
-const V = 'mizan-app-3.17.7';   // 3.17.7: الخطوط جوه التطبيق (مش من jsdelivr) ⇒ أول فتحة من غير نت بالخط الصح + رسالة أوضح لما الربط يفشل
-const SHELL = ['./', 'index.html', 'full.js', 'mobile.js', 'app.js', 'config.js', 'style.css', 'mobile.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2', 'fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2', 'fonts/ibm-plex-sans-arabic-latin-400-normal.woff2', 'fonts/aref-ruqaa-arabic-700-normal.woff2', 'voice-shim.js'];
+const V = 'mizan-app-3.17.2';   // 3.17.2: رسايل «اتسجّل ✓ — هيوصل المكتب» + نسخة الموبايل الحالية (الملفات أصلًا بتتجاب من النت الأول)
+const SHELL = ['./', 'index.html', 'full.js', 'mobile.js', 'app.js', 'config.js', 'style.css', 'mobile.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'voice-shim.js'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== V && !/^mizan-run-/.test(k)).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
